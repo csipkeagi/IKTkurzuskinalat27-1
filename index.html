@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Kurzuskínálat egyedi kérésekhez</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fefdfb;--surface:#fff;--text:#1f2a37;--muted:#5b6675;--line:#ece9e2;--brand:#1f4e79;--brand-soft:#e6eef6;--shadow:0 2px 12px rgba(31,42,55,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14181e;--surface:#1d232b;--text:#e8ecf1;--muted:#a3adba;--line:#2e3641;--brand:#8db9e6;--brand-soft:#243445;--shadow:0 2px 10px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14181e;--surface:#1d232b;--text:#e8ecf1;--muted:#a3adba;--line:#2e3641;--brand:#8db9e6;--brand-soft:#243445;--shadow:0 2px 10px rgba(0,0,0,.4)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 420px at 8% -5%,color-mix(in srgb,#e08a3c 15%,transparent),transparent),radial-gradient(900px 440px at 96% 0,color-mix(in srgb,#3f6fb5 15%,transparent),transparent),radial-gradient(800px 500px at 50% 100%,color-mix(in srgb,#8a5cc2 8%,transparent),transparent),var(--bg);background-repeat:no-repeat;color:var(--text);font:16px/1.55 "Nunito","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+header{padding:48px 20px 28px;text-align:center;max-width:820px;margin:0 auto}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);padding:4px 12px;border-radius:99px}
+h1{font:700 clamp(26px,4.5vw,40px)/1.2 "Fraunces",Georgia,"Times New Roman",serif;margin:14px 0 10px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#2f9e8f,#3f6fb5,#8a5cc2,#c8506b);-webkit-background-clip:text;background-clip:text;color:transparent}.eyebrow{background:linear-gradient(90deg,color-mix(in srgb,#e08a3c 25%,var(--surface)),color-mix(in srgb,#8a5cc2 25%,var(--surface)))!important}header p{color:var(--muted);margin:0 auto;max-width:620px}
+main{max-width:1080px;margin:0 auto;padding:8px 20px 56px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 8px 22px rgba(31,42,55,.16)}
+.card:focus-visible{outline:3px solid var(--brand)}
+.art{height:170px;display:flex;align-items:center;justify-content:center;color:var(--c);position:relative;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,var(--surface)),color-mix(in srgb,var(--c) 5%,var(--surface)))}.art::before,.art::after{content:"";position:absolute;border-radius:50%;background:var(--c);opacity:.16}.art::before{width:130px;height:130px;right:-30px;top:-40px}.art::after{width:80px;height:80px;left:-20px;bottom:-30px}.art svg{position:relative}
+.art svg{width:200px;height:130px}
+.card{border-top:5px solid var(--c)}.card:hover .art svg{transform:scale(1.07) rotate(-2deg)}.art svg{transition:transform .25s}.body{padding:16px 18px 18px}
+.body h2{font-size:18px;line-height:1.3;margin:0 0 6px}
+.body p{margin:0 0 12px;color:var(--muted);font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.body{flex:1;display:flex;flex-direction:column}.body .tags{margin-top:auto;min-height:26px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 22%,var(--surface));color:var(--text);border:1px solid color-mix(in srgb,var(--c) 35%,var(--line))}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 32px}
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(15,20,28,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.overlay.open{display:flex}
+.modal{background:var(--surface);color:var(--text);border-radius:18px;width:min(940px,100%);max-height:calc(100% - 8px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.4);position:relative}
+.m-head{display:flex;gap:16px;align-items:center;padding:22px 56px 18px 22px;background:linear-gradient(120deg,color-mix(in srgb,var(--c) 26%,var(--surface)),color-mix(in srgb,var(--c) 6%,var(--surface)));color:var(--text);border-bottom:4px solid var(--c)}
+.m-head svg{width:128px;height:83px;flex:none}
+.m-head h3{margin:0;color:var(--text);font:700 clamp(19px,3vw,25px)/1.25 "Fraunces",Georgia,serif}
+.close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:20px;cursor:pointer}
+.m-body{padding:20px 22px 24px}
+.lead{margin:0 0 22px;color:var(--text);font-size:16.5px;line-height:1.65}.lead p{margin:0 0 12px}.lead p:first-child{font-weight:500}
+.choose{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{text-align:left;font:inherit;color:inherit;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:color-mix(in srgb,var(--c) 60%,var(--line))}
+.opt[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--surface));box-shadow:0 4px 16px color-mix(in srgb,var(--c) 30%,transparent)}
+.opt:focus-visible{outline:3px solid var(--brand)}
+.opt h4{margin:0 0 2px;font-size:19px}
+.dur{font-size:13px;color:var(--muted);margin-bottom:10px}
+.tl{display:flex;gap:4px;margin:0 0 12px}
+.tl span{flex:1;height:26px;border-radius:6px;background:var(--c);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.tl i{flex:0 0 14px;align-self:center;border-top:2px dashed var(--muted);height:0}
+.opt p{margin:0;font-size:14.5px;color:var(--muted)}
+.detail{margin-top:18px;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:16px 18px;background:color-mix(in srgb,var(--c) 5%,var(--surface))}
+.detail h5{margin:0 0 6px;font-size:16px}
+.detail ul{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+.detail p{margin:0 0 10px;line-height:1.65}.detail p:last-child{margin:0}
+.cta{display:flex;justify-content:flex-end;margin-top:18px}
+.btn{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;padding:10px 20px;border-radius:10px}
+:root:not([data-theme="light"]) .btn{color:#10202f}
+@media(prefers-color-scheme:light){.btn{color:#fff}}
+.btn:focus-visible{outline:3px solid var(--text)}
+.m-sub{font-size:15px;opacity:.92;margin-top:4px}.opts.one{grid-template-columns:1fr}.notes{display:grid;gap:10px;margin-top:16px}.note{border-radius:12px;padding:12px 16px;background:color-mix(in srgb,var(--c) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 30%,var(--line))}.note b{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}.note p{margin:0}
+.body h2,.detail h5,.opt h4{font-family:"Fraunces",Georgia,serif}
+.art img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art:has(img.photo)::before,.art:has(img.photo)::after{display:none}
+.m-head img.photo{width:128px;height:83px;object-fit:cover;border-radius:10px;flex:none}
+.band{margin-top:28px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:20px 24px;border-radius:16px;background:linear-gradient(120deg,color-mix(in srgb,#d19a1f 22%,var(--surface)),color-mix(in srgb,#3f6fb5 14%,var(--surface)));border:1px solid var(--line)}
+.band p{margin:0;font-size:17px;font-weight:600;flex:1 1 360px}
+.band a{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;padding:11px 22px;border-radius:10px}
+.band a:focus-visible{outline:3px solid var(--text)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .band a{color:#10202f}}
+:root[data-theme="dark"] .band a{color:#10202f}
+</style>
+</head>
+<body>
+<header>
+  <span class="eyebrow">IKT Kutatóközpont kurzuskínálata</span>
+  <h1>Kurzusok az <em>Ön intézete</em> számára</h1>
+  <p>Több témában kérhet képzést saját oktatói közösségének. Kattintson egy kártyára, hogy megismerje a kurzus leírását, és válasszon a 90 perces és a 2×90 perces változatok közül.</p>
+</header>
+<main><div class="grid" id="grid"></div>
+<div class="band"><p>Érdekelné valamelyik lehetőség? Vagy másik képzésre lenne szükségük a meglévő kínálatból? Töltsék ki az űrlapot, és egyeztessünk a továbbiakról!</p><a id="formLink" href="#" target="_blank" rel="noopener">Kurzusigény leadása (itt felsoroltak közül VAGY egyedi igény)</a></div></main>
+<footer>A felület mesterséges intelligenciával támogatott kódolási folyamat révén készült.</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal" id="modal">
+    <button class="close" id="close" aria-label="Bezárás">×</button>
+    <div class="m-head" id="mHead"><span id="mArt"></span><div><h3 id="mTitle"></h3><div class="m-sub" id="mSub"></div></div></div>
+    <div class="m-body">
+      <div class="lead" id="mLead"></div>
+      <p class="choose" id="choose">Válasszon változatot</p>
+      <div class="opts" id="opts"></div>
+      <div class="detail" id="detail" aria-live="polite"></div>
+      <div id="extra"></div>
+      
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== SZERKESZTHETŐ TARTALOM =====
+   Mezők: cim, alcim, rovid (kártyán), altalanos (bekezdések listája),
+   valt: {v90:{nev,szoveg:[bekezdések]}, v180:{...}} (üres {} = nincs változatválasztás),
+   extra: [["Címke","szöveg"], ...] (előfeltétel, megjegyzés, célcsoport) */
+/* Képek linkjei (később cserélhetők) és az igényleadó űrlap linkje.
+   Ha egy kép nem tölt be, az oldal a beépített ábrát mutatja helyette. */
+const KEPEK = {
+ wellbeing:"https://plain-weur-prod-public.komododecks.com/202612/08/hpSpgloacG9TuFX2YmQU/image.png",
+ offline:"https://plain-weur-prod-public.komododecks.com/202612/08/dDlTUUq0uauIkhByjD7B/image.png",
+ tervezes:"https://plain-weur-prod-public.komododecks.com/202612/08/3AH5OwmsBA5c50ZbEzOs/image.png",
+ ertekeles:"https://plain-weur-prod-public.komododecks.com/202612/08/Yx4TUi7Q23Ik2BhiOm9n/image.png",
+ prompt:"https://plain-weur-prod-public.komododecks.com/202612/08/Xlaxrz0jxKP8HY3jJyUN/image.png",
+ szoftver:"https://plain-weur-prod-public.komododecks.com/202612/08/Rxw6CGsldeNYxnoAygI3/image.png"
+};
+const FORM_URL = "https://pelda.hu/kurzusigeny-urlap";
+
+const KURZUSOK = [
+ {id:"offline", szin:"#e08a3c", cim:"Intenzív órák, aktív hallgatók", alcim:"Módszertani ötletbörze egyetemi oktatóknak",
+  rovid:"A kurzus gyakorlati ötleteket, módszereket és eszközöket kínál a hallgatói figyelem, motiváció és aktív részvétel támogatásához.",
+  altalanos:[
+   "Hogyan tartható fenn a hallgatók figyelme és motivációja? Hogyan váltható fel a passzív jelenlét aktív részvétellel? Hogyan támogatható a hallgatók önálló, folyamatos tanulása?",
+   "A kurzus a megváltozott hallgatói igényekre és tanulási környezetre reagálva kínál gyakorlati ötleteket az egyetemi oktatás megújításához. Az előadó saját oktatási gyakorlatából származó, kipróbált feladatokat, módszereket és digitális megoldásokat mutat be, amelyekből minden oktató a saját tantárgyához, oktatási céljaihoz és hallgatói csoportjához illeszkedő eszköztárat alakíthat ki."],
+  valt:{
+   v90:{nev:"Módszertani ötletbörze", szoveg:["Az online alkalom során az előadó saját oktatási gyakorlatából származó, kipróbált módszereket, feladatokat és digitális megoldásokat mutat be, inspirációt nyújtva a résztvevők saját oktatási gyakorlatának megújításához. A bemutatót rövid tapasztalatcsere és a felmerülő kérdések közös megvitatása egészíti ki."]},
+   v180:{nev:"Ötletbörze, kipróbálás és reflexió", szoveg:["A hosszabb, interaktív műhelyalkalom az ötletbörzén és a tapasztalatcserén túl lehetőséget biztosít a bemutatott módszerek és feladatok gyakorlati kipróbálására is. A résztvevők hallgatói szerepben, saját élményen keresztül tapasztalhatják meg az egyes módszerek működését, majd közös reflexió keretében gondolkodhatnak azok pedagógiai értékéről és saját oktatási gyakorlatukba történő beépítéséről."]}},
+  extra:[["Előfeltétel","Nincs előfeltétel"]]},
+ {id:"tervezes", szin:"#3f6fb5", cim:"Hogyan tervezzük meg kurzusainkat?", alcim:"Ötletek a hatékony kurzustervezéshez",
+  rovid:"Tanulási eredményekre épülő, komplett kurzustervezés és -fejlesztés a saját tantárgyra.",
+  altalanos:[
+   "A tudatos kurzustervezés alapja, hogy a tanulási célok, az oktatási tevékenységek és az értékelési módszerek egymással összhangban támogassák a hallgatók fejlődését. A workshop során a résztvevők megismerkednek a tanulási eredményekre épülő kurzustervezés módszertanával, és gyakorlati segítséget kapnak saját kurzusaik átgondolásához és fejlesztéséhez.",
+   "A képzés különösen ajánlott új tantárgyat indító miatt kurzusát módosító, illetve meglévő tantárgyát frissíteni kívánó oktatóknak."],
+  valt:{v180:{nev:"Komplett kurzustervezés és -fejlesztés", szoveg:[
+   "A 180 perces workshop során a résztvevők végigvezetik saját kurzusukat a tudatos tervezés folyamatán. Megvizsgáljuk, hogyan fogalmazhatók meg motiváló és egyértelmű tanulási célok, miként rendelhetők ezekhez megfelelő tanulási tevékenységek és tanórai módszerek, valamint hogyan alakítható ki a célokkal összhangban álló értékelési rendszer.",
+   "A gyakorlati munka során minden résztvevő a saját tantárgyára alkalmazza a megismert elveket, és elkészíti vagy átdolgozza annak tematikáját. A képzés eredményeként egy átgondolt, a tanulási eredményekre épülő kurzustervvel térhet vissza oktatói munkájához."]}},
+  extra:[["Előfeltétel","A fejleszteni kívánt kurzus tematikájának elhozatala."],["Megjegyzés","A téma komplexitása miatt a workshop kizárólag 2×90 perces formában érhető el. A képzés dupla TÉR-pontot ér."]]},
+ {id:"ertekeles", szin:"#8a5cc2", cim:"Értékelés az MI korában", alcim:"Új utak és szempontok az értékelés folyamatában",
+  rovid:"Beadandók és értékelési módszerek, amelyek az MI korában is a hallgatói tudást mérik.",
+  altalanos:[
+   "A generatív mesterséges intelligencia elterjedése új kihívások elé állítja a felsőoktatást, beleértve az értékelést is. A workshop célja, hogy gyakorlati segítséget nyújtson az oktatóknak olyan beadandó feladatok és értékelési módszerek kialakításában, amelyek továbbra is a hallgatók saját tudását, gondolkodását és egyéni hozzáadott értékét mérik.",
+   "A workshop célja, hogy gyakorlati támpontokat adjon a beadandó feladatok átalakításához a generatív mesterséges intelligencia korában, biztosítva, hogy az értékelés továbbra is a hallgatói tudást és egyéni hozzáadott értéket vegye figyelembe, ne pedig az MI teljesítményét."],
+  valt:{
+   v90:{nev:"Alapok és lehetőségek", szoveg:["A 90 perces alkalom során a résztvevők megismerkednek az MI által támogatott esszé- és szakdolgozatírás lehetőségeivel, valamint azok értékelési kihívásaival. Közösen áttekintjük, hogyan változtatja meg az MI a hallgatói munkafolyamatokat, milyen eszközöket használnak a hallgatók, és milyen szempontokat érdemes figyelembe venni a feladatkiírások megfogalmazásakor. Az alkalom gyakorlati példákon keresztül mutat be lehetséges megoldásokat az értékelés újragondolására."]},
+   v180:{nev:"Gyakorlati feladatfejlesztés", szoveg:["A hosszabb, 180 perces workshop során a résztvevők részletesebben megvizsgálják egy-egy beadandó feladat MI-vel történő megoldásának lehetőségeit, és kipróbálják a hallgatók lehetséges tanulási útvonalát, valamint a feladat MI-vel történő megoldását. Ennek alapján közösen feltérképezik, hogyan módosíthatók a feladatkiírások annak érdekében, hogy azok az önálló gondolkodást, a szakmai tudást és az egyéni hozzáadott értéket mérjék. Időt hagyunk az MI által generált szövegek, feladatmegoldások elemzésére, tipikus elemeinek felismerésére is.","A gyakorlati munka eredményeként minden résztvevő átdolgoz egy saját feladatot úgy, hogy az a generatív MI korában is alkalmas legyen a hallgatói teljesítmény értékelésére."]}},
+  extra:[["Előfeltétel","A résztvevők hozzanak magukkal egy általuk használt vagy fejleszteni kívánt feladatkiírást, amelyet szeretnének MI-szempontból megvizsgálni és átalakítani."]]},
+ {id:"prompt", szin:"#c8506b", cim:"Hatékony együttműködés a mesterséges intelligenciával", alcim:"Mi az a promptolás és hogyan kell csinálni?",
+  rovid:"Az MI működésének alapjai és hatékony promptolási technikák ChatGPT, Claude és Gemini használatához.",
+  altalanos:[
+   "A generatív mesterséges intelligencia hatékony használatának egyik alapfeltétele a megfelelő utasítások, azaz promptok megfogalmazása. A workshop célja, hogy a résztvevők megismerjék az MI működésének alapjait, és elsajátítsák azokat a promptolási technikákat, amelyekkel eredményesebben támogathatják mindennapi oktatói és egyéb munkafolyamataikat.",
+   "A foglalkozás során megvizsgáljuk, hogyan értelmezi az MI a különböző utasításokat, milyen különbségek vannak az egyes modellek (ChatGPT, Claude, Gemini) között, mik azok a megapromptok, és mikor érdemes alkalmazni őket. A résztvevők megismerik a célirányos promptalkotás, a válaszok finomhangolása (iterálás) és a kapott eredmények kritikus értékelésének alapelveit."],
+  valt:{
+   v90:{nev:"MI-alapok és promptolási technikák", szoveg:["A 90 perces alkalom során a résztvevők megismerkednek a generatív mesterséges intelligencia működésének alapjaival és a hatékony promptolás legfontosabb elveivel. Áttekintjük, hogyan érdemes megfogalmazni az utasításokat, milyen tényezők befolyásolják a válaszok minőségét, és milyen alapvető technikák segítik a célzott MI-használatot. Az alkalom elsősorban az ismeretek és módszerek bemutatására, valamint a tudatos MI-használat megalapozására fókuszál."]},
+   v180:{nev:"Promptolás a gyakorlatban", szoveg:["A 180 perces workshop az alapok bemutatásán túl nagyobb hangsúlyt helyez a promptolási technikák kipróbálására és annak elmélyült gyakorlására. A résztvevők többféle utasításalkotási módszert tesztelnek, megtanulják a promptok folyamatos finomhangolását, valamint azt, hogyan alakíthatnak ki hatékony párbeszédet a különböző MI-modellekkel, saját munkafolyamataik támogatására.","A workshop eredményeként a résztvevők olyan bevált promptolási technikákat és struktúrákat sajátítanak el, amelyeket később önállóan, akár sablonként is alkalmazhatnak."]}},
+  extra:[]},
+ {id:"szoftver", szin:"#5a7d2f", cim:"Szoftverhasználat egyedi igények szerint", alcim:"Egy választott szoftver bemutatása",
+  rovid:"Gyakorlati képzések a kért szoftver használatához.",
+  altalanos:[
+   "Az egyedi igényekre szabott szoftveres workshopok célja, hogy az egyetemi egységek, tanszékek és oktatói munkacsoportok közvetlenül a saját feladataikhoz kapcsolódó, gyakorlati tudást szerezzenek egy-egy intézményünkben is elérhető digitális eszköz használatáról.",
+   "A választható alkalmazások között szerepel a Turnitin, a Microsoft Planner, a Canva, a Redmenta és a NotebookLM. A képzéseken az adott szoftver működését a résztvevők helyi igényeihez és valós munkafolyamataihoz igazodó példákon keresztül mutatjuk be, kiemelt figyelmet fordítva a gyakorlati kipróbálásra."],
+  valt:{
+   v90:{nev:"Alapfunkciók és gyakorlati bevezetés", szoveg:["A 90 perces alkalom során a résztvevők megismerkednek a kiválasztott szoftver legfontosabb funkcióival és alapvető használatával. A bemutatót a tanszék vagy intézeti egység igényeihez igazítjuk, így a résztvevők saját munkájukhoz kapcsolódó példákon keresztül láthatják, hogyan alkalmazható az eszköz a mindennapokban."]},
+   v180:{nev:"Elmélyülés és alkalmazás a gyakorlatban", szoveg:["A hosszabb, elmélyültebb workshop lehetőséget biztosít a kiválasztott szoftver funkcióinak részletesebb megismerésére és szélesebb körű kipróbálására. Az alapvető használaton túl több gyakorlati példát és összetettebb esetet is feldolgozunk, lehetőséget teremtve arra, hogy a résztvevők saját munkafolyamataikhoz kapcsolódó feladatokon keresztül mélyítsék el tudásukat."]}},
+  extra:[["Célcsoport","Oktatói közösségek, tanszékek és egyetemi munkacsoportok, amelyek saját feladataikhoz igazodó, gyakorlatorientált képzést igényelnek egy adott szoftver használatáról."],["Előfeltétel","A választott alkalmazástól függően intézményi hozzáférés vagy előzetes fiókregisztráció szükséges. Előzetes szoftverismeret nem szükséges."]]},
+{id:"wellbeing", szin:"#2f9e8f", cim:"Wellbeing és csapatépítés", alcim:"Csapatépítő alkalmak intézményi szinten",
+  rovid:"Tanszéki szintű, kiscsoportos csapatépítő alkalmak az együttműködés és a támogató légkör erősítésére.",
+  altalanos:[
+   "Az egyetemi munkakörnyezetben a szakmai kiválóság mellett egyre nagyobb szerepet kap az eredményes együttműködés és a támogató munkahelyi légkör. Egy tanszéki szintű csapatépítő, kiscsoportos foglalkozás lehetőséget ad arra, hogy a munkatársak a mindennapi feladatokon túl is megismerjék egymást, erősítsék a bizalmat és hatékonyabban működjenek együtt.",
+   "Az intézetvezető számára a közös részvétel fontos üzenetet hordoz: azt mutatja, hogy a szervezeti egységben érték az emberi kapcsolatok ápolása, a nyílt kommunikáció és a közös gondolkodás. A munkatársak számára pedig lehetőséget teremt arra, hogy biztonságos, kötetlenebb környezetben osszák meg tapasztalataikat, nehézségeiket és jó gyakorlataikat.",
+   "A kiscsoportos foglalkozások, amelyet a tanszékvezető igényei alapján tervezünk meg, készítünk elő, hozzájárulhatnak a konfliktusok megelőzéséhez, a kölcsönös megértés erősítéséhez, valamint a közösségi összetartozás érzésének növeléséhez. Mindez hosszú távon javíthatja a munkavégzés hatékonyságát, a munkatársi elégedettséget.",
+   "A közösen megélt élmények, a nyitott párbeszéd és az egymásra fordított figyelem olyan erőforrásokat mozgósítanak, amelyek a hétköznapi működés során is érezhetővé válhatnak. A csapatépítés ezért nem csupán egy program, hanem befektetéssé is válhat, erősítve ezzel a tanszék együttműködő kultúráját és az emberi kapcsolatokat."],
+  valt:{}, extra:[]},
+];
+
+/* Illusztrációk (többszínű SVG) */
+const K="#243447", O=`stroke="${K}" stroke-width="2.5"`;
+const S = (b)=>`<svg viewBox="0 0 170 110" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
+const ART = {
+ wellbeing:S(`<ellipse cx="85" cy="103" rx="72" ry="5" fill="#2f9e8f" opacity=".25"/><path d="M10 100c0-14 6-22 14-22s14 8 14 22z" fill="#3f6fb5" ${O}/><circle cx="24" cy="63" r="10" fill="#f9c9a0" ${O}/><path d="M132 100c0-14 6-22 14-22s14 8 14 22z" fill="#8a5cc2" ${O}/><circle cx="146" cy="63" r="10" fill="#f6c453" ${O}/><path d="M85 90C44 64 40 36 59 28c11-5 21 2 26 11 5-9 15-16 26-11 19 8 15 36-26 62z" fill="#ef6f7e" ${O}/><path d="M60 41c2-5 7-7 11-5" stroke="#fff" stroke-width="3.5"/><path d="M142 14v14M135 21h14" stroke="#f6c453" stroke-width="4"/><circle cx="28" cy="26" r="5" fill="#f6c453"/>`),
+ offline:S(`<ellipse cx="85" cy="104" rx="72" ry="5" fill="#e08a3c" opacity=".25"/><path d="M30 84L20 66" stroke="#3f6fb5" stroke-width="5"/><path d="M140 84l10-18" stroke="#2f9e8f" stroke-width="5"/><path d="M28 103c0-16 7-26 17-26s17 10 17 26z" fill="#3f6fb5" ${O}/><path d="M68 103c0-16 7-26 17-26s17 10 17 26z" fill="#e08a3c" ${O}/><path d="M108 103c0-16 7-26 17-26s17 10 17 26z" fill="#2f9e8f" ${O}/><circle cx="45" cy="62" r="10" fill="#f9c9a0" ${O}/><circle cx="85" cy="62" r="10" fill="#f6c453" ${O}/><circle cx="125" cy="62" r="10" fill="#c99a6e" ${O}/><path d="M78 34l6 10 6-10" fill="#fff" ${O}/><rect x="52" y="6" width="66" height="28" rx="14" fill="#fff" ${O}/><path d="M79 33h10" stroke="#fff" stroke-width="3"/><circle cx="70" cy="20" r="4" fill="#e08a3c"/><circle cx="85" cy="20" r="4" fill="#f6c453"/><circle cx="100" cy="20" r="4" fill="#ef6f7e"/><path d="M150 18v12M144 24h12" stroke="#e08a3c" stroke-width="4"/>`),
+ tervezes:S(`<path d="M40 46v10q0 8 8 8h9M130 46v10q0 8-8 8h-9" ${O}/><rect x="12" y="12" width="56" height="34" rx="8" fill="#3f6fb5" ${O}/><path d="M22 24h30M22 34h20" stroke="#fff" stroke-width="3.5"/><rect x="102" y="12" width="56" height="34" rx="8" fill="#f6c453" ${O}/><path d="M112 24h30M112 34h20" stroke="${K}" stroke-width="3.5"/><rect x="57" y="64" width="56" height="34" rx="8" fill="#5bbf8a" ${O}/><path d="M72 82l7 7 14-14" stroke="#fff" stroke-width="4.5"/><path d="M20 76v14M13 83h14" stroke="#8a5cc2" stroke-width="4"/><circle cx="148" cy="84" r="6" fill="#ef6f7e"/>`),
+ ertekeles:S(`<rect x="34" y="8" width="84" height="94" rx="9" fill="#fff" ${O}/><path d="M34 17a9 9 0 019-9h66a9 9 0 019 9v11H34z" fill="#8a5cc2" ${O}/><path d="M48 18h30" stroke="#fff" stroke-width="3.5"/><path d="M46 44l5 5 9-10M46 66l5 5 9-10" stroke="#3ba776" stroke-width="4"/><path d="M48 84l10 10M58 84L48 94" stroke="#ef6f7e" stroke-width="4"/><path d="M70 44h34M70 66h34M70 89h24" stroke="#c9c2d9" stroke-width="4"/><circle cx="116" cy="76" r="18" fill="#f6c453" fill-opacity=".6" ${O}/><path d="M129 89l16 16" stroke="${K}" stroke-width="6"/><path d="M146 14v14M139 21h14" stroke="#8a5cc2" stroke-width="4"/>`),
+ prompt:S(`<path d="M14 12h92a9 9 0 019 9v36a9 9 0 01-9 9H52L32 84V66H14a9 9 0 01-9-9V21a9 9 0 019-9z" fill="#ef6f7e" ${O}/><path d="M20 30h66M20 46h44" stroke="#fff" stroke-width="4"/><rect x="61" y="72" width="96" height="30" rx="9" fill="#3f6fb5" ${O}/><path d="M74 83h44M74 92h28" stroke="#fff" stroke-width="3.5"/><path d="M140 80l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f6c453"/><path d="M140 14v14M133 21h14" stroke="#f6c453" stroke-width="4"/>`),
+ szoftver:S(`<rect x="12" y="12" width="146" height="90" rx="10" fill="#fff" ${O}/><path d="M12 22a10 10 0 0110-10h126a10 10 0 0110 10v14H12z" fill="#5a7d2f" ${O}/><circle cx="26" cy="24" r="3.2" fill="#ef6f7e"/><circle cx="38" cy="24" r="3.2" fill="#f6c453"/><circle cx="50" cy="24" r="3.2" fill="#fff"/><path d="M64 56L48 69l16 13M106 56l16 13-16 13" stroke="#8a5cc2" stroke-width="5"/><path d="M92 52L78 86" stroke="#e08a3c" stroke-width="5"/><rect x="130" y="50" width="18" height="10" rx="3" fill="#3f6fb5"/><rect x="130" y="66" width="18" height="10" rx="3" fill="#f6c453"/><rect x="130" y="82" width="18" height="10" rx="3" fill="#ef6f7e"/>`)
+};
+
+const $ = (id)=>document.getElementById(id);
+const TL={v90:"<span>90 perc</span>",v180:"<span>180 perc</span>"};
+const TAG={v90:"90 perc",v180:"2×90 perc"};
+const NEV={v90:"90 perces workshop",v180:"2×90 perces workshop"};
+const P=(a)=>a.map(t=>`<p>${t}</p>`).join("");
+const pic=(id)=>KEPEK[id]?`<img class="photo" data-id="${id}" src="${KEPEK[id]}" alt="" loading="lazy">`:ART[id];
+const fixImgs=(root)=>root.querySelectorAll("img.photo").forEach(im=>im.addEventListener("error",()=>{im.outerHTML=ART[im.dataset.id];}));
+$("formLink").href=FORM_URL;
+let cur=null, ver=null, lastFocus=null;
+
+$("grid").innerHTML = KURZUSOK.map(k=>`
+ <button class="card" style="--c:${k.szin}" data-id="${k.id}">
+  <div class="art">${pic(k.id)}</div>
+  <div class="body"><h2>${k.cim}</h2><p>${k.rovid}</p>
+  <div class="tags">${Object.keys(k.valt).map(x=>`<span class="tag">${TAG[x]}</span>`).join("")}</div></div>
+ </button>`).join("");
+
+fixImgs($("grid"));
+$("grid").addEventListener("click",e=>{
+  const b=e.target.closest(".card"); if(!b) return;
+  lastFocus=b; open(KURZUSOK.find(k=>k.id===b.dataset.id));
+});
+
+function open(k){
+  cur=k; ver=Object.keys(k.valt)[0]||null;
+  $("modal").style.setProperty("--c",k.szin);
+  $("mArt").innerHTML=pic(k.id); fixImgs($("mArt")); $("mArt").style.display="contents";
+  $("mTitle").textContent=k.cim; $("mSub").textContent=k.alcim||"";
+  $("mSub").style.display=k.alcim?"":"none";
+  $("mLead").innerHTML=P(k.altalanos);
+  $("overlay").classList.add("open"); document.body.style.overflow="hidden";
+  $("modal").scrollTop=0; render(); $("close").focus();
+}
+function render(){
+  const k=cur, keys=Object.keys(k.valt);
+  $("choose").style.display=keys.length?"":"none";
+  $("choose").textContent=keys.length>1?"Válasszon változatot":"Elérhető formátum";
+  $("opts").className="opts"+(keys.length===1?" one":"");
+  $("opts").innerHTML=keys.map(key=>`<button class="opt" data-v="${key}" aria-pressed="${ver===key}"><h4>${NEV[key]}</h4><div class="dur">${k.valt[key].nev}</div><div class="tl">${TL[key]}</div></button>`).join("");
+  const v=ver?k.valt[ver]:null;
+  $("detail").style.display=v?"":"none";
+  if(v) $("detail").innerHTML=`<h5>${NEV[ver]} – ${v.nev}</h5>${P(v.szoveg)}`;
+  $("extra").innerHTML=k.extra.length?`<div class="notes">${k.extra.map(e=>`<div class="note"><b>${e[0]}</b><p>${e[1]}</p></div>`).join("")}</div>`:"";
+}
+$("opts").addEventListener("click",e=>{const b=e.target.closest(".opt"); if(b){ver=b.dataset.v;render();}});
+function closeM(){$("overlay").classList.remove("open");document.body.style.overflow="";if(lastFocus)lastFocus.focus();}
+$("close").addEventListener("click",closeM);
+$("overlay").addEventListener("click",e=>{if(e.target===$("overlay"))closeM();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("overlay").classList.contains("open"))closeM();});
+</script>
+</body>
+</html>
